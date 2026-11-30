@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+        content="MINT: Meeting-time Indicators for Truncation in Multi-Step Off-Policy RL (NeurIPS 2026).">
+  <meta name="keywords"
+        content="Reinforcement Learning, Off-Policy Learning, Multi-Step TD, Eligibility Traces, Retrace, Coupling, Meeting Time, Credit Assignment">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MINT: Meeting-time Indicators for Truncation in Multi-Step Off-Policy RL</title>
+
+  <!-- Open Graph / social cards -->
+  <meta property="og:title" content="MINT: Meeting-time Indicators for Truncation in Multi-Step Off-Policy RL">
+  <meta property="og:description"
+        content="Replace products of per-step trace coefficients with a binary meeting-time stopping indicator. NeurIPS 2026.">
+  <meta property="og:image" content="https://seungyubhan.github.io/mint/static/images/teaser.png">
+  <meta property="og:url" content="https://seungyubhan.github.io/mint/">
+  <meta property="og:type" content="website">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MINT: Meeting-time Indicators for Truncation in Multi-Step Off-Policy RL">
+  <meta name="twitter:description"
+        content="Adaptive multi-step off-policy backups via meeting-time truncation. NeurIPS 2026.">
+  <meta name="twitter:image" content="https://seungyubhan.github.io/mint/static/images/teaser.png">
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="icon" href="./static/images/favicon.svg">
+
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+</head>
+<body>
+
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">
+            MINT: Meeting-time Indicators for Truncation in Multi-Step Off-Policy RL
+          </h1>
+          <div class="is-size-4 publication-authors" style="margin-bottom: 0.5rem;">
+            <b>NeurIPS 2026</b>
+          </div>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">
+              Seungyub Han<sup>1</sup>,</span>
+            <span class="author-block">
+              Taehyun Cho<sup>1</sup>,</span>
+            <span class="author-block">
+              Dohyeong Kim<sup>1</sup>,</span>
+            <span class="author-block">
+              Kyungjae Lee<sup>2,&dagger;</sup>,</span>
+            <span class="author-block">
+              Jungwoo Lee<sup>1,&dagger;</sup></span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><sup>1</sup>Seoul National University,</span>
+            <span class="author-block"><sup>2</sup>Korea University</span>
+            <br>
+            <span class="author-block"><sup>&dagger;</sup>Corresponding authors</span>
+          </div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <!-- PDF / OpenReview (TODO: replace #) -->
+              <span class="link-block">
+                <a href="#"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fas fa-file-pdf"></i>
+                  </span>
+                  <span>Paper</span>
+                </a>
+              </span>
+              <!-- arXiv (TODO: replace #) -->
+              <span class="link-block">
+                <a href="#"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="ai ai-arxiv"></i>
+                  </span>
+                  <span>arXiv</span>
+                </a>
+              </span>
+              <!-- Code -->
+              <span class="link-block">
+                <a href="https://github.com/seungyubhan/mint"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fab fa-github"></i>
+                  </span>
+                  <span>Code</span>
+                </a>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body has-text-centered">
+      <img src="./static/images/teaser.png"
+           alt="Meeting-time truncation: behavior and target trajectories start from s0, and the backup bootstraps from the value estimate at the state where they first meet."
+           style="max-width: 70%;">
+      <h2 class="subtitle has-text-centered" style="margin-top: 1rem;">
+        <b>MINT</b> keeps the multi-step trace alive only until coupled behavior and target
+        trajectories first meet, then bootstraps &mdash; an adaptive backup horizon
+        <i>without per-step trace products or a hand-tuned cap length</i>.
+      </h2>
+    </div>
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <!-- Abstract. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Many multi-step off-policy temporal-difference methods handle policy mismatch through
+            products of per-step trace coefficients, leading to a trade-off between variance control
+            and long-horizon signal. The maximum trace length consequently becomes a sensitive
+            hyperparameter. We propose <b>MINT</b> (Meeting-time INdicators for Truncation), which
+            replaces these products with a binary stopping indicator: one until coupled behavior and
+            target trajectories first meet, zero thereafter.
+          </p>
+          <p>
+            At the true value function, the indicator's idempotence yields a variance bound governed
+            by meeting-time survival. For practical implementation, a single sampled action provides
+            a model-free surrogate for the stopping rule, requiring no transition model or
+            mixing-time estimate. We derive separate sufficient conditions for contraction of the
+            state-coupled operator and its practical surrogate under fixed-policy evaluation.
+          </p>
+          <p>
+            On MuJoCo and DeepMind Control tasks, MINT outperforms the reported multi-step
+            baselines; the main MuJoCo comparison uses a common cap without per-task cap-length
+            tuning. We also demonstrate the effectiveness of MINT on Atari&nbsp;100k, RWRL, and
+            OGBench experiments; MINT adapts the backup horizon to reduce target variability
+            relative to long fixed-horizon backups across tasks and dynamics.
+          </p>
+        </div>
+      </div>
+    </div>
+    <!--/ Abstract. -->
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3 has-text-centered">Why the cap length matters</h2>
+        <div class="content has-text-justified">
+          <p>
+            Retrace, Peng's <i>Q</i>(&lambda;) and related methods multiply per-step trace
+            coefficients along the trajectory. Unclipped importance ratios amplify variance; clipping
+            controls the weights but weakens long-horizon signal. The maximum trace length, or
+            <i>cap length</i>, therefore becomes a consequential hyperparameter.
+          </p>
+        </div>
+        <div class="columns is-vcentered">
+          <div class="column is-7 has-text-centered">
+            <img src="./static/images/hopper_bias_variance.png"
+                 alt="Bias and variance on Hopper at 100K and 1M steps for caps 3, 5, 10, 20."
+                 style="width: 100%;">
+            <p class="is-size-7 has-text-grey">(a) Bias&ndash;variance trade-off.</p>
+          </div>
+          <div class="column is-5 has-text-centered">
+            <img src="./static/images/hopper_horizon.png"
+                 alt="Learning curves on Hopper for caps 3, 5, 10, 20."
+                 style="width: 100%;">
+            <p class="is-size-7 has-text-grey">(b) Learning curves.</p>
+          </div>
+        </div>
+        <p class="is-size-6 has-text-grey has-text-centered">
+          Cap-length sensitivity on MuJoCo Hopper (SAC). MINT keeps a favorable bias&ndash;variance
+          balance and high returns across caps {3, 5, 10, 20}, whereas baseline performance varies
+          more with the cap.
+        </p>
+      </div>
+    </div>
+
+    <div class="columns is-centered" style="margin-top: 2rem;">
+      <div class="column is-full-width">
+        <h2 class="title is-3 has-text-centered">Method</h2>
+        <div class="content has-text-justified">
+          <p>
+            In its theoretical construction, MINT couples the behavior and target state processes
+            and retains the trace with a binary mask until their first agreement. The cumulative mask
+            stays zero thereafter, turning the backup into a <i>randomly truncated</i> sum of TD
+            errors. Because the indicator is idempotent, the estimator's variance at
+            <i>Q</i><sup>&pi;</sup> is bounded by the meeting-time survival probability rather than
+            by products of importance ratios.
+          </p>
+          <p>
+            For model-free implementation, an <b>action-level surrogate</b> uses the policy ratio at a
+            single sampled action to decide whether to continue. This surrogate defines its own
+            stopping process and needs neither transition-kernel access nor a mixing-time estimate.
+            We give sufficient contraction conditions for both the state-coupled operator and the
+            practical surrogate under fixed-policy evaluation.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="columns is-centered" style="margin-top: 2rem;">
+      <div class="column is-full-width">
+        <h2 class="title is-3 has-text-centered">Results</h2>
+
+        <h3 class="title is-5">MuJoCo</h3>
+        <div class="has-text-centered">
+          <img src="./static/images/mujoco_combined.png"
+               alt="Aggregate normalized scores of SAC and TD3 variants on MuJoCo, and MINT's mean truncation lengths."
+               style="width: 100%;">
+          <p class="is-size-6 has-text-grey">
+            (a&ndash;b) Aggregate normalized IQM of SAC (fixed-&alpha;) and TD3 variants, with 95%
+            stratified bootstrap CIs over 5 seeds per task. (c&ndash;d) Mean truncation lengths chosen
+            by MINT: SAC horizons shorten over training, while TD3 horizons stay closer to the cap.
+          </p>
+        </div>
+
+        <h3 class="title is-5" style="margin-top: 2rem;">DeepMind Control (11 tasks)</h3>
+        <div class="has-text-centered">
+          <img src="./static/images/dmc_aggregate.png"
+               alt="11-task DMC aggregate performance at 500K steps."
+               style="width: 100%;">
+          <p class="is-size-6 has-text-grey">
+            Aggregate performance at 500K steps (5 seeds), scores normalized by 1000. Rectangles show
+            95% bootstrap intervals; black ticks mark estimates.
+          </p>
+        </div>
+
+        <h3 class="title is-5" style="margin-top: 2rem;">Atari 100k</h3>
+        <div class="has-text-centered">
+          <img src="./static/images/atari_aggregate.png"
+               alt="Atari 100k aggregate performance."
+               style="width: 100%;">
+          <p class="is-size-6 has-text-grey">
+            Aggregate performance on Atari 100k. Rectangles: 95% bootstrap intervals; black ticks:
+            estimates.
+          </p>
+        </div>
+
+        <div class="content has-text-justified" style="margin-top: 1.5rem;">
+          <p>
+            Beyond these benchmarks, MINT also shows task-dependent benefits on RWRL and OGBench,
+            adapting the backup horizon to reduce target variability relative to long fixed-horizon
+            backups. See the paper for full results and ablations.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <pre><code>@inproceedings{han2026mint,
+  title={{MINT}: Meeting-time Indicators for Truncation in Multi-Step Off-Policy {RL}},
+  author={Seungyub Han and Taehyun Cho and Dohyeong Kim and Kyungjae Lee and Jungwoo Lee},
+  booktitle={Advances in Neural Information Processing Systems},
+  year={2026}
+}</code></pre>
+  </div>
+</section>
+
+
+<footer class="footer">
+  <div class="container">
+    <div class="content has-text-centered">
+      <a class="icon-link" href="https://github.com/seungyubhan/mint">
+        <i class="fab fa-github"></i>
+      </a>
+    </div>
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>
+            This website is licensed under a <a rel="license"
+                                                href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
+            Commons Attribution-ShareAlike 4.0 International License</a>.
+          </p>
+          <p>
+            This website borrows its layout from the <a
+              href="https://github.com/nerfies/nerfies.github.io">Nerfies project page</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
