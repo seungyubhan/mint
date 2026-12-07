@@ -1,0 +1,14 @@
+# Atari 100k, DrQ(eps)-MINT. Same as drq.yaml except the target.
+algo: drq_mint
+env: atari:Pong
+num_iterations: 10
+training_steps: 10000
+eval_episodes: 5
+final_eval_episodes: 100
+buffer_capacity: 200000
+agent:
+  update_horizon: 10
+  target_update_period: 100
+  lambda_: 0.9
+  target_clamp: 100.0
+  gap_correction: false

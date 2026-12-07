@@ -1,0 +1,19 @@
+# DMC-11, SAC-MINT. 500K env steps; shares every SAC setting with sac.yaml.
+algo: sac_mint
+env: dmc:cheetah-run
+num_iterations: 50
+training_steps: 10000
+initial_random_steps: 10000
+max_episode_steps: 1000
+eval_episodes: 10
+agent:
+  gamma: 0.99
+  tau: 0.005
+  batch_size: 256
+  update_after: 5000
+  update_every: 1
+  alpha: 0.2
+  auto_alpha: true
+  lambda_: 0.9
+  update_horizon: 10
+  k_max: 10

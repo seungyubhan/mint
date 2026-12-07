@@ -1,0 +1,11 @@
+# Atari 100k, DrQ(eps) with the 10-step target (Dopamine DrQ_eps.gin).
+algo: drq
+env: atari:Pong
+num_iterations: 10
+training_steps: 10000
+eval_episodes: 5
+final_eval_episodes: 100
+buffer_capacity: 200000
+agent:
+  update_horizon: 10
+  target_update_period: 1

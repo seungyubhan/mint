@@ -1,0 +1,17 @@
+# MuJoCo, sac: paper Tables 9-10 (SpinningUp defaults), 1M env steps.
+algo: sac
+env: gym:Hopper-v4
+num_iterations: 100
+training_steps: 10000
+initial_random_steps: 10000
+max_episode_steps: 1000
+eval_episodes: 10
+agent:
+  gamma: 0.99
+  tau: 0.005
+  actor_lr: 1.0e-3
+  critic_lr: 1.0e-3
+  batch_size: 100
+  update_after: 1000
+  update_every: 50
+  alpha: 0.2
