@@ -110,6 +110,10 @@ body {
   margin-top: 3rem;
 }
 
+.method-part > .column {
+  min-width: 0;
+}
+
 .method-part > .column > .title {
   line-height: 1.25;
 }

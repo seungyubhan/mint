@@ -1,0 +1,33 @@
+{
+  "manuscript": "mint-manuscript/neurips2026/camera_ready2.tex",
+  "source_file": "neurips2026/draft_v3/03_t4_operator.tex",
+  "renderer": "tex-equation-svg/scripts/tex_equation_svg.py",
+  "settings": {
+    "environment": "aligned",
+    "font_size_pt": 24,
+    "padding_pt": 2,
+    "line_width_tex_pt": 600,
+    "color": "#000000",
+    "preamble": "math-preamble.tex"
+  },
+  "equations": [
+    {
+      "formula": "meeting-rule.tex",
+      "svg": "../images/equations/meeting-rule.svg",
+      "source": "Definition def:meeting-time, lines 7-15",
+      "changes": "Reflowed into two rows; W_0=1 included from the following sentence; color emphasis added."
+    },
+    {
+      "formula": "mint-operator.tex",
+      "svg": "../images/equations/mint-operator.svg",
+      "source": "Equation eq:t4-operator, lines 18-23",
+      "changes": "Reflowed the two equalities into separate rows; color emphasis added."
+    },
+    {
+      "formula": "survival-variance.tex",
+      "svg": "../images/equations/survival-variance.svg",
+      "source": "Definition eq:M-def and Lemma lem:variance / eq:variance-bound, lines 54-87",
+      "changes": "Displayed the variance-bound inequality with M_x(gamma^2,lambda^2) expanded using its definition; included the original definitions of Delta-hat and C, and the stated mask idempotence."
+    }
+  ]
+}

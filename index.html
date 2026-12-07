@@ -243,6 +243,64 @@
             the states later separate.
           </p>
         </div>
+        <h3 class="method-equation-heading" id="stopping-rule-title">A binary stopping rule</h3>
+        <figure class="method-equation" aria-labelledby="stopping-rule-title" tabindex="0"
+                style="--equation-width: 542.6px; --equation-mobile-width: 434.1px;">
+          <img src="./static/images/equations/meeting-rule.svg" width="724" height="136"
+               alt="A_i is one when the coupled behavior and target states differ. T_beta,pi is the first i at least one with A_i = 0. W_t is the product of A_i through t, equal to the indicator that T_beta,pi exceeds t; W_0 = 1."
+               loading="lazy" decoding="async">
+        </figure>
+        <div class="content has-text-justified">
+          <p>
+            The meeting time determines the backup horizon. The mask is one before the first
+            meeting and zero thereafter, so the trace becomes a
+            <strong class="method-highlight">randomly truncated sum of TD errors</strong>.
+          </p>
+        </div>
+
+        <h3 class="method-equation-heading" id="mint-operator-title">The MINT operator</h3>
+        <figure class="method-equation" aria-labelledby="mint-operator-title" tabindex="0"
+                style="--equation-width: 448.2px; --equation-mobile-width: 358.6px;">
+          <img src="./static/images/equations/mint-operator.svg" width="598" height="264"
+               alt="The MINT operator applied to Q at x equals Q(x) plus the expected sum over t at least zero of (gamma lambda)^t W_t delta_t^Q. Equivalently, the sum stops at T_beta,pi minus one."
+               loading="lazy" decoding="async">
+        </figure>
+        <div class="content has-text-justified">
+          <p>
+            Here <i>x</i> is the starting state&ndash;action pair and
+            <i>&delta;</i><sub>t</sub><sup>Q</sup> is the one-step TD error under the target policy.
+            The discount satisfies 0 &lt; <i>&gamma;</i> &lt; 1 and the trace-decay parameter
+            satisfies 0 &le; <i>&lambda;</i> &le; 1.
+            The expectation averages environment and coupling randomness. The operator fixes
+            <i>Q</i><sup>&pi;</sup>; uniqueness and convergence follow under the paper's separate
+            contraction condition.
+          </p>
+        </div>
+
+        <h3 class="method-equation-heading" id="survival-variance-title">Variance follows meeting-time survival</h3>
+        <div class="content has-text-justified">
+          <p>
+            At the true target value function <i>Q</i><sup>&pi;</sup>, conditionally mean-zero TD
+            errors remove the cross terms. Because the binary mask is
+            <strong class="method-highlight">idempotent</strong>, the remaining squared weights
+            reduce to meeting-time survival probabilities.
+          </p>
+        </div>
+        <figure class="method-equation" aria-labelledby="survival-variance-title" tabindex="0"
+                style="--equation-width: 566.5px; --equation-mobile-width: 453.2px;">
+          <img src="./static/images/equations/survival-variance.svg" width="755" height="255"
+               alt="Delta-hat is the discounted sum of masked TD errors at Q^pi, and W_t squared equals W_t. Its conditional variance at x is bounded by C squared times the sum of (gamma lambda)^(2t) times the probability that the meeting time exceeds t, equal to C squared M_x(gamma squared, lambda squared). C is the reward infinity norm plus (1 + gamma) times the infinity norm of Q^pi, assumed finite."
+               loading="lazy" decoding="async">
+        </figure>
+        <div class="content has-text-justified">
+          <p>
+            This bound applies to the state-coupled estimator at <i>Q</i><sup>&pi;</sup> under the
+            paper's joint sampling assumptions and bounded rewards and values. It describes how
+            survival governs the variance bound; fixed-policy contraction requires additional
+            conditions. The action-level implementation below has its own stopping process and
+            contraction analysis.
+          </p>
+        </div>
       </div>
     </div>
 
