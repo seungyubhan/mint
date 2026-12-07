@@ -2,7 +2,7 @@
 
 <h1>MINT: Meeting-time Indicators for Truncation in Multi-Step Off-Policy RL</h1>
 
-<h3><a href="https://openreview.net/forum?id=AR4QW2PjBU">Paper</a> &emsp; <a href="https://seungyubhan.github.io/mint/">Project page</a></h3>
+<h3><a href="https://openreview.net/forum?id=AR4QW2PjBU">Paper</a> &emsp; <a href="https://arxiv.org/abs/2611.24413">arXiv</a> &emsp; <a href="https://seungyubhan.github.io/mint/">Project page</a></h3>
 
 <img src="assets/mint.png" width="85%">
 
