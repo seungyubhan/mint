@@ -113,15 +113,47 @@
 <section class="hero teaser">
   <div class="container is-max-desktop">
     <div class="hero-body has-text-centered">
-      <img src="./static/images/teaser.png"
-           alt="Meeting-time truncation: behavior and target trajectories start from s0, and the backup bootstraps from the value estimate at the state where they first meet."
-           style="max-width: 70%;">
+      <img src="./static/images/teaser-compact.svg"
+           width="2410" height="1040"
+           alt="MINT meeting-time truncation: behavior and target trajectories meet at sT, where the backup bootstraps from Vπ(sT). Behavior-state fills indicate policy mismatch (TV); further behavior rollouts are excluded."
+           style="width: 100%; height: auto;">
       <h2 class="subtitle has-text-centered" style="margin-top: 1rem;">
         <b>MINT</b> keeps the multi-step trace alive only until coupled behavior and target
         trajectories first meet, then bootstraps &mdash; an adaptive backup horizon
         <i>without per-step trace products or a hand-tuned cap length</i>.
       </h2>
     </div>
+  </div>
+</section>
+
+
+<section class="section policy-demo" aria-labelledby="tldr-title">
+  <div class="container is-max-desktop">
+    <div class="tldr-panel">
+      <h2 class="tldr-title" id="tldr-title">TL;DR</h2>
+      <p>
+        <strong>MINT adapts how far an off-policy backup looks ahead</strong> with a binary
+        stopping rule, replacing products of per-step trace weights. The paired rollouts below
+        illustrate how policy mismatch can translate into different trajectories and accumulated
+        rewards.
+      </p>
+    </div>
+    <figure class="policy-demo-figure">
+      <video class="policy-demo-video" width="1080" height="1080"
+             autoplay loop muted playsinline controls preload="metadata"
+             poster="./static/images/policy-mismatch-poster.webp"
+             aria-label="Behavior and target rollouts under lower and higher policy mismatch"
+             aria-describedby="policy-demo-caption">
+        <source src="./static/videos/policy-mismatch.mp4" type="video/mp4">
+        <a href="./static/videos/policy-mismatch.mp4">Watch the policy mismatch video.</a>
+      </video>
+      <figcaption id="policy-demo-caption">
+        In each panel, behavior <span class="behavior-color">(orange)</span> and target
+        <span class="target-color">(blue)</span> rollouts branch from the same state.
+        The two panels compare lower and higher policy mismatch, measured by total variation (TV);
+        the curves track cumulative reward differences averaged over 64 paired rollouts.
+      </figcaption>
+    </figure>
   </div>
 </section>
 
@@ -198,24 +230,50 @@
       </div>
     </div>
 
-    <div class="columns is-centered" style="margin-top: 2rem;">
+    <div class="columns is-centered method-part" id="meeting-time-stopping">
       <div class="column is-full-width">
-        <h2 class="title is-3 has-text-centered">Method</h2>
+        <h2 class="title is-3">From Trace Products to Meeting-time Stopping</h2>
         <div class="content has-text-justified">
           <p>
-            In its theoretical construction, MINT couples the behavior and target state processes
-            and retains the trace with a binary mask until their first agreement. The cumulative mask
-            stays zero thereafter, turning the backup into a <i>randomly truncated</i> sum of TD
-            errors. Because the indicator is idempotent, the estimator's variance at
-            <i>Q</i><sup>&pi;</sup> is bounded by the meeting-time survival probability rather than
-            by products of importance ratios.
+            MINT replaces products of per-step trace coefficients with a
+            <strong class="method-highlight">binary stopping indicator</strong>. In the theoretical
+            construction, behavior and target state processes start from a shared state and use
+            maximally coupled policy-induced next-state kernels. The trace stays active until their
+            <strong class="meeting-highlight">first meeting</strong>, then remains zero even if
+            the states later separate.
           </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="columns is-centered method-part" id="action-level-surrogate">
+      <div class="column is-full-width">
+        <h2 class="title is-3">A Practical MINT Algorithm: Action-level Surrogate</h2>
+        <div class="content has-text-justified">
           <p>
-            For model-free implementation, an <b>action-level surrogate</b> uses the policy ratio at a
-            single sampled action to decide whether to continue. This surrogate defines its own
-            stopping process and needs neither transition-kernel access nor a mixing-time estimate.
-            We give sufficient contraction conditions for both the state-coupled operator and the
-            practical surrogate under fixed-policy evaluation.
+            To implement MINT without a transition model, we use an
+            <strong class="method-highlight">action-level surrogate</strong>. Store the behavior
+            policy's action log-probability when collecting each transition, then compare it with
+            the current target policy at replay. The complement of the clipped policy ratio gives
+            the probability of keeping the trace; a sampled binary mask selects the prefix used
+            in the TD target.
+          </p>
+        </div>
+        <figure class="method-algorithm-figure">
+          <img src="./static/images/mint-practical-algorithm.svg" width="1200" height="820"
+               alt="Practical MINT algorithm. Compute the keep probability p-hat_i = 1 - min(1, pi(a_i given s_i) / beta(a_i given s_i)); sample independent Bernoulli masks; stop at the first zero or K_max; sum discounted TD errors over the retained prefix. The example keeps states s1 and s2, then stops and bootstraps at s3."
+               loading="lazy" decoding="async">
+          <figcaption>
+            Compare policies, sample a stopping time, and compute the truncated TD target.
+            The hard cap bounds the prefix; the sampled masks select its realized length.
+          </figcaption>
+        </figure>
+        <div class="content has-text-justified">
+          <p>
+            When the policies coincide, the keep probability is zero and the backup is one-step.
+            A larger keep probability makes continuation more likely at that step. This surrogate
+            has its own stopping process, with a separate finite-cap contraction condition under
+            fixed-policy evaluation.
           </p>
         </div>
       </div>

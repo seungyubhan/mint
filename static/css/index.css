@@ -27,8 +27,150 @@ body {
   font-family: 'Google Sans', sans-serif;
 }
 
+.policy-demo {
+  padding-top: 0;
+  padding-bottom: 0;
+}
 
-.publication-title {
+.tldr-panel {
+  padding: 1.5rem 1.75rem;
+  background: #f0faf7;
+  border: 1px solid #cde9e1;
+  border-left: 4px solid #1a9e8f;
+  border-radius: 12px;
+}
+
+.tldr-title {
+  margin-bottom: 0.65rem;
+  color: #08776b;
+  font-family: 'Google Sans', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.tldr-panel p {
+  color: #344b46;
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+
+.tldr-panel strong {
+  color: #08776b;
+}
+
+.policy-demo-figure {
+  max-width: 680px;
+  margin: 1.75rem auto 0;
+}
+
+.policy-demo-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  background: #ebebeb;
+  border: 1px solid #e2e7e5;
+  border-radius: 12px;
+}
+
+.policy-demo-figure figcaption {
+  margin-top: 0.875rem;
+  color: #626b68;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.behavior-color {
+  color: #a65616;
+  font-weight: 600;
+}
+
+.target-color {
+  color: #3268bb;
+  font-weight: 600;
+}
+
+@media screen and (max-width: 768px) {
+  .tldr-panel {
+    padding: 1.125rem 1.25rem;
+  }
+
+  .tldr-panel p {
+    font-size: 1rem;
+  }
+
+  .policy-demo-figure {
+    margin-top: 1.25rem;
+  }
+}
+
+
+.method-part {
+  margin-top: 3rem;
+}
+
+.method-part > .column > .title {
+  line-height: 1.25;
+}
+
+.method-highlight {
+  color: #08776b;
+}
+
+.meeting-highlight {
+  color: #c8008b;
+}
+
+.method-equation-heading {
+  margin: 1.75rem 0 0.75rem;
+  color: #363636;
+  font-family: 'Google Sans', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.method-equation {
+  margin: 1.25rem auto;
+  overflow-x: auto;
+}
+
+.method-equation img {
+  display: block;
+  width: var(--equation-width);
+  max-width: none;
+  height: auto;
+  margin: 0 auto;
+}
+
+.method-algorithm-figure {
+  max-width: 900px;
+  margin: 1.75rem auto 1.5rem;
+}
+
+.method-algorithm-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.method-algorithm-figure figcaption {
+  margin-top: 1rem;
+  color: #626b68;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+@media screen and (max-width: 768px) {
+  .method-part {
+    margin-top: 2rem;
+  }
+
+  .method-equation img {
+    width: max(100%, var(--equation-mobile-width));
+  }
 }
 
 .publication-banner {
