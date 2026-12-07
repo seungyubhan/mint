@@ -228,6 +228,13 @@ body {
   display: inline-block;
 }
 
+.affiliation-note {
+  margin-top: 0.5rem;
+  color: #626b68;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
 .publication-banner img {
 }
 
